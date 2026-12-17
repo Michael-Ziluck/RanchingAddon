@@ -1,15 +1,13 @@
 # RanchingAddon
 
-Faster-growing chicks and Asksvin hatchlings, powered by your **Ranching** skill. See their growth percentage once you reach a configurable skill level.
+Your **Ranching** skill speeds up growth for chicks, Asksvin hatchlings, moose calves, lox calves, piglets and wolf cubs. Hover over a juvenile to see its growth percentage.
 
 [Source and build instructions on GitHub](https://github.com/Michael-Ziluck/RanchingAddon)
 
 ## Features
 
-- Moose calves show their growth percentage at Ranching 30. Set `Growth Info Level Requirement` under `Moose` to change the threshold or use 0 to hide it. Calves mature at vanilla speed.
-- Skill-scaled maturation for chicks **and Asksvin hatchlings** near the nearest player within 10 metres.
-- Separate growth-speed settings for chickens and Asksvin. Default: 2x at Ranching 100; 1.5x at Ranching 50.
-- Separate skill requirements for growth and egg incubation information on hover. Default: Ranching 30 for both.
+- The nearest player within 10 metres supplies the Ranching skill for growth. Defaults give 2x speed at Ranching 100 and 1.5x at 50.
+- Each species has its own growth factor and hover threshold. By default you can see growth at Ranching 30.
 - Incubating eggs show percentage and time remaining; stacked and inactive eggs show their status. Egg incubation speed is unchanged.
 - Saved bonus growth age, with owner-only updates and no bonus for time spent unloaded.
 - Host/server-synchronized configuration, locked to admins by default.
@@ -26,7 +24,7 @@ Requires **original Smoothbrain Ranching 1.1.9 or later** and BepInExPack Valhei
 
 **RanchingAddon replaces RanchingChickAddon / Ranching_Chick_Addon. Remove the old addon before installing this package.** Do not use the earlier experimental Ranching fork or install duplicate copies of Ranching.
 
-The configuration filename stays `BepInEx/config/com.ziluck.valheim.ranchingchickaddon.cfg` so your existing settings carry over. Configure `Chicken Growth Factor` under `Chicks` and `Asksvin Growth Factor` under `Asksvin` (range 1-10). Each section has its own `Growth Info Level Requirement` (range 0-100; 0 disables growth and egg displays for that species).
+The configuration filename stays `BepInEx/config/com.ziluck.valheim.ranchingchickaddon.cfg` so your existing settings carry over. The `Chicks`, `Asksvin`, `Moose`, `Lox`, `Boar` and `Wolf` sections each have a growth factor (1-10) and a `Growth Info Level Requirement` (0-100). Set the factor to 1 to stop earning bonus age. Set the level to 0 to hide progress for that species.
 
 ## Recommended optional dependency
 

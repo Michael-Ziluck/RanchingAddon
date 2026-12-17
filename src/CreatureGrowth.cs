@@ -11,24 +11,24 @@ namespace RanchingAddon;
 internal static class CreatureGrowth
 {
     // Keep the chicken key so existing chicks retain bonus age after upgrading.
-    internal static string BonusKey(GrowthSpecies species) => species == GrowthSpecies.Chicken
-        ? "Ranching Chicken Growth Bonus" : "Ranching Asksvin Growth Bonus";
+    internal static string BonusKey(GrowthSpecies species) => species switch
+    {
+        GrowthSpecies.Chicken => "Ranching Chicken Growth Bonus",
+        GrowthSpecies.Asksvin => "Ranching Asksvin Growth Bonus",
+        GrowthSpecies.Moose => "Ranching Moose Growth Bonus",
+        GrowthSpecies.Lox => "Ranching Lox Growth Bonus",
+        GrowthSpecies.Boar => "Ranching Boar Growth Bonus",
+        GrowthSpecies.Wolf => "Ranching Wolf Growth Bonus",
+        _ => throw new ArgumentOutOfRangeException(nameof(species))
+    };
+
     private static readonly ConditionalWeakTable<Growup, GrowthClock> Clocks = new();
 
     internal static GrowthSpecies Species(Growup growup) => growup && growup.m_grownPrefab
         ? GrowthPolicy.Classify(Utils.GetPrefabName(growup.gameObject), growup.m_grownPrefab.name)
         : GrowthSpecies.None;
 
-    private static float Factor(GrowthSpecies species) => species == GrowthSpecies.Chicken
-        ? Plugin.ChickenGrowthFactor.Value : Plugin.AsksvinGrowthFactor.Value;
-
-    internal static int InfoLevel(GrowthSpecies species) => species switch
-    {
-        GrowthSpecies.Chicken => Plugin.ChickenInfoLevel.Value,
-        GrowthSpecies.Asksvin => Plugin.AsksvinInfoLevel.Value,
-        GrowthSpecies.Moose => Plugin.MooseInfoLevel.Value,
-        _ => 0
-    };
+    internal static int InfoLevel(GrowthSpecies species) => Plugin.Settings[species].InfoLevel.Value;
 
     // Only the network owner awards bonus age. First observation/ownership change
     // starts a new interval; unloaded time must never earn a proximity bonus.
@@ -38,19 +38,20 @@ internal static class CreatureGrowth
         private static void Prefix(Growup __instance)
         {
             GrowthSpecies species = Species(__instance);
-            if (!GrowthPolicy.HasGrowthBonus(species)) return;
+            if (species == GrowthSpecies.None) return;
             ZNetView view = __instance.GetComponent<ZNetView>();
             GrowthClock clock = Clocks.GetOrCreateValue(__instance);
             bool owner = view && view.IsValid() && view.IsOwner();
             long ownerId = owner ? view!.GetZDO().GetOwner() : 0;
             double seconds = clock.Sample(Time.timeAsDouble, owner, ownerId);
-            if (!owner || seconds <= 0 || Factor(species) <= 1f) return;
+            float factor = Plugin.Settings[species].Factor.Value;
+            if (!owner || seconds <= 0 || factor <= 1f) return;
             Player closest = Player.GetClosestPlayer(__instance.transform.position, 10f);
             if (!closest) return;
             ZNetView playerView = closest.GetComponent<ZNetView>();
             if (!playerView || !playerView.IsValid()) return;
             float skill = playerView.GetZDO().GetFloat("Ranching Skill");
-            float extra = (float)GrowthMath.BonusSeconds(seconds, skill, Factor(species));
+            float extra = (float)GrowthMath.BonusSeconds(seconds, skill, factor);
             if (extra <= 0) return;
             ZDO zdo = view!.GetZDO();
             zdo.Set(BonusKey(species), Math.Min(__instance.m_growTime, ReadBonus(view, species) + extra));
@@ -85,7 +86,7 @@ internal static class CreatureGrowth
     {
         TimeSpan age = ai.GetTimeSinceSpawned();
         GrowthSpecies species = Species(ai.GetComponent<Growup>());
-        return GrowthPolicy.HasGrowthBonus(species) ? age.Add(TimeSpan.FromSeconds(ReadBonus(ai.GetComponent<ZNetView>(), species))) : age;
+        return species != GrowthSpecies.None ? age.Add(TimeSpan.FromSeconds(ReadBonus(ai.GetComponent<ZNetView>(), species))) : age;
     }
 
     [HarmonyPatch(typeof(Character), nameof(Character.GetHoverText))]
@@ -106,7 +107,7 @@ internal static class CreatureGrowth
             long spawned = view.GetZDO().GetLong(ZDOVars.s_spawnTime, 0L);
             if (spawned <= 0 || spawned > DateTime.MaxValue.Ticks || !ZNet.instance) return;
             double age = (ZNet.instance.GetTime() - new DateTime(spawned)).TotalSeconds;
-            float bonus = GrowthPolicy.HasGrowthBonus(species) ? ReadBonus(view, species) : 0f;
+            float bonus = ReadBonus(view, species);
             int percent = GrowthMath.Percent(age, bonus, growup.m_growTime);
             string text = $"Growth: {percent}%";
             __result = string.IsNullOrEmpty(__result) ? $"{__instance.GetHoverName()}\n{text}" : $"{__result}\n{text}";

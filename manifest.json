@@ -2,7 +2,7 @@
   "name": "RanchingAddon",
   "version_number": "3.0.3",
   "website_url": "https://github.com/Michael-Ziluck/RanchingAddon",
-  "description": "See growth on moose calves, chicks and Asksvin hatchlings, plus egg incubation progress. Ranching skill speeds up chick and Asksvin growth. Requires Smoothbrain Ranching 1.1.9 or later.",
+  "description": "Skill-based growth and hover progress for chickens, Asksvin, moose, lox, boars and wolves. Shows egg incubation progress. Requires Smoothbrain Ranching 1.1.9 or later.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2350",
     "Smoothbrain-Ranching-1.1.9"

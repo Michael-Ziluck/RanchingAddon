@@ -2,7 +2,7 @@
 
 ## 3.0.3
 
-- Show growth on moose calves at Ranching 30 by default. The Moose section controls visibility. Calves mature at vanilla speed.
+- Add growth bonuses and hover percentages for moose calves, lox calves, piglets and wolf cubs. Each species has its own growth factor (default 2 at skill 100) and hover threshold (default 30).
 
 ## 3.0.2 - 2026-10-06
 

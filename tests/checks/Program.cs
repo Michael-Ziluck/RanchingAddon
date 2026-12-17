@@ -54,8 +54,11 @@ void Species(GrowthSpecies expected, string juvenile, string adult)
 
 Species(GrowthSpecies.Chicken, "Chicken", "Hen");
 Species(GrowthSpecies.Asksvin, "Asksvin_hatchling", "Asksvin");
-Species(GrowthSpecies.None, "Wolf_cub", "Wolf");
-Species(GrowthSpecies.None, "Boar_piggy", "Boar");
+Species(GrowthSpecies.Wolf, "Wolf_cub", "Wolf");
+Species(GrowthSpecies.Moose, "Moose_calf", "Moose");
+Species(GrowthSpecies.Lox, "Lox_Calf", "Lox");
+Species(GrowthSpecies.None, "Lox_Calf", "Moose");
+Species(GrowthSpecies.Boar, "Boar_piggy", "Boar");
 Species(GrowthSpecies.None, "Asksvin", "Asksvin");
 Species(GrowthSpecies.None, "CustomHatchling", "Asksvin");
 Species(GrowthSpecies.None, "Chicken", "Asksvin");

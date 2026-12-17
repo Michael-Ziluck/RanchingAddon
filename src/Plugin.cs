@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using BepInEx;
 using BepInEx.Bootstrap;
@@ -17,11 +18,7 @@ public sealed class Plugin : BaseUnityPlugin
     public const string Version = "3.0.3";
     private const string RanchingGuid = "org.bepinex.plugins.ranching";
     private readonly ConfigSync sync = new(Guid) { DisplayName = "RanchingAddon", CurrentVersion = Version, MinimumRequiredVersion = Version };
-    internal static ConfigEntry<float> ChickenGrowthFactor = null!;
-    internal static ConfigEntry<float> AsksvinGrowthFactor = null!;
-    internal static ConfigEntry<int> ChickenInfoLevel = null!;
-    internal static ConfigEntry<int> AsksvinInfoLevel = null!;
-    internal static ConfigEntry<int> MooseInfoLevel = null!;
+    internal static readonly Dictionary<GrowthSpecies, (ConfigEntry<float> Factor, ConfigEntry<int> InfoLevel)> Settings = new();
     private Harmony? harmony;
 
     private void Awake()
@@ -35,16 +32,17 @@ public sealed class Plugin : BaseUnityPlugin
         var locked = Config.Bind("General", "Lock Configuration", true, "Only server admins can change synchronized settings when the addon is installed on the host/server.");
         sync.AddLockingConfigEntry(locked);
         // Keep the original section and keys so chick settings survive upgrades.
-        ChickenGrowthFactor = BindGrowthFactor("Chicks", "Chicken Growth Factor");
-        ChickenInfoLevel = BindInfoLevel("Chicks");
-        AsksvinGrowthFactor = BindGrowthFactor("Asksvin", "Asksvin Growth Factor");
-        AsksvinInfoLevel = BindInfoLevel("Asksvin");
-        MooseInfoLevel = BindInfoLevel("Moose");
+        foreach (GrowthSpecies species in System.Enum.GetValues(typeof(GrowthSpecies)))
+        {
+            if (species == GrowthSpecies.None) continue;
+            string section = species == GrowthSpecies.Chicken ? "Chicks" : species.ToString();
+            Settings[species] = (BindGrowthFactor(section, $"{species} Growth Factor"), BindInfoLevel(section));
+        }
         try
         {
             harmony = new Harmony(Guid);
             harmony.PatchAll(typeof(Plugin).Assembly);
-            Logger.LogInfo("RanchingAddon ready: chick and Asksvin hatchling growth, plus moose calf growth displays and egg incubation information enabled. Taming, drops, XP, and breeding remain supplied by original Ranching.");
+            Logger.LogInfo("RanchingAddon ready: juvenile growth and hover information enabled for chickens, Asksvin, moose, lox, boars and wolves.");
         }
         catch (Exception error)
         {
