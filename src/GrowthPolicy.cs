@@ -4,7 +4,8 @@ internal enum GrowthSpecies
 {
     None,
     Chicken,
-    Asksvin
+    Asksvin,
+    Moose
 }
 
 internal static class GrowthPolicy
@@ -15,8 +16,12 @@ internal static class GrowthPolicy
     {
         if (juvenile == "Chicken" && adult == "Hen") return GrowthSpecies.Chicken;
         if (juvenile == "Asksvin_hatchling" && adult == "Asksvin") return GrowthSpecies.Asksvin;
+        if (juvenile == "Moose_calf" && adult == "Moose") return GrowthSpecies.Moose;
         return GrowthSpecies.None;
     }
+
+    internal static bool HasGrowthBonus(GrowthSpecies species) =>
+        species == GrowthSpecies.Chicken || species == GrowthSpecies.Asksvin;
 
     internal static bool ShowInfo(float skill, int requiredLevel) =>
         requiredLevel > 0 && !float.IsNaN(skill) && !float.IsInfinity(skill) && skill >= requiredLevel / 100f;

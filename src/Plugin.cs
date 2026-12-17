@@ -14,13 +14,14 @@ public sealed class Plugin : BaseUnityPlugin
     // Retain the plugin identity and config path for existing installations.
     // RanchingAddon replaces RanchingChickAddon; install only one package.
     public const string Guid = "com.ziluck.valheim.ranchingchickaddon";
-    public const string Version = "3.0.2";
+    public const string Version = "3.0.3";
     private const string RanchingGuid = "org.bepinex.plugins.ranching";
     private readonly ConfigSync sync = new(Guid) { DisplayName = "RanchingAddon", CurrentVersion = Version, MinimumRequiredVersion = Version };
     internal static ConfigEntry<float> ChickenGrowthFactor = null!;
     internal static ConfigEntry<float> AsksvinGrowthFactor = null!;
     internal static ConfigEntry<int> ChickenInfoLevel = null!;
     internal static ConfigEntry<int> AsksvinInfoLevel = null!;
+    internal static ConfigEntry<int> MooseInfoLevel = null!;
     private Harmony? harmony;
 
     private void Awake()
@@ -38,11 +39,12 @@ public sealed class Plugin : BaseUnityPlugin
         ChickenInfoLevel = BindInfoLevel("Chicks");
         AsksvinGrowthFactor = BindGrowthFactor("Asksvin", "Asksvin Growth Factor");
         AsksvinInfoLevel = BindInfoLevel("Asksvin");
+        MooseInfoLevel = BindInfoLevel("Moose");
         try
         {
             harmony = new Harmony(Guid);
             harmony.PatchAll(typeof(Plugin).Assembly);
-            Logger.LogInfo("RanchingAddon ready: chick and Asksvin hatchling growth, plus egg incubation information enabled. Taming, drops, XP, and breeding remain supplied by original Ranching.");
+            Logger.LogInfo("RanchingAddon ready: chick and Asksvin hatchling growth, plus moose calf growth displays and egg incubation information enabled. Taming, drops, XP, and breeding remain supplied by original Ranching.");
         }
         catch (Exception error)
         {
@@ -60,7 +62,7 @@ public sealed class Plugin : BaseUnityPlugin
 
     private ConfigEntry<int> BindInfoLevel(string section)
     {
-        var entry = Config.Bind(section, "Growth Info Level Requirement", 30, new ConfigDescription("Viewer's minimum Ranching level to see juvenile growth percentage and egg incubation progress. 0 disables both displays for this species.", new AcceptableValueRange<int>(0, 100)));
+        var entry = Config.Bind(section, "Growth Info Level Requirement", 30, new ConfigDescription("Viewer's minimum Ranching level to see juvenile growth and, for egg-laying species, incubation progress. 0 hides this information.", new AcceptableValueRange<int>(0, 100)));
         sync.AddConfigEntry(entry);
         return entry;
     }

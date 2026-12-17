@@ -99,6 +99,31 @@ internal static class Program
             Plugin.AsksvinGrowthFactor.Value = 2;
         }
 
+        var calf = new GameObject { name = "Moose_calf" };
+        var mooseGrowth = Attach(calf, new Growup { m_grownPrefab = new GameObject { name = "Moose" } });
+        var calfCharacter = Attach(calf, new Character { Hover = "Calf" });
+        var calfView = Attach(calf, new ZNetView());
+        Attach(calf, new BaseAI());
+        calfView.Record.Longs[ZDOVars.s_spawnTime] = ZNet.instance.Now.AddSeconds(-1500).Ticks;
+        calfView.Record.Floats["Ranching Asksvin Growth Bonus"] = 2600;
+        mooseGrowth.GrowUpdate();
+        Time.timeAsDouble += 10;
+        mooseGrowth.GrowUpdate();
+        Check(!mooseGrowth.Grown && calfView.Record.Writes == 0, "calf matures at vanilla speed");
+        playerView.Record.Floats["Ranching Skill"] = .29f;
+        Check(calfCharacter.GetHoverText() == "Calf", "calf progress hidden below level 30");
+        playerView.Record.Floats["Ranching Skill"] = .30f;
+        Check(calfCharacter.GetHoverText() == "Calf\nGrowth: 50%" && calfView.Record.Writes == 0, "calf hover uses vanilla age at level 30");
+        Plugin.MooseInfoLevel.Value = 0;
+        Check(calfCharacter.GetHoverText() == "Calf", "moose setting independently disables calf hover");
+        Plugin.MooseInfoLevel.Value = 30;
+        calfCharacter.Hover = "";
+        Check(calfCharacter.GetHoverText() == "Moose_calf\nGrowth: 50%", "calf without vanilla hover gets a name and progress");
+        calfCharacter.Hover = "Calf";
+        mooseGrowth.m_grownPrefab.name = "Moose_spiritcaller";
+        Check(calfCharacter.GetHoverText() == "Calf", "unrelated adult prefab excluded");
+        playerView.Record.Floats["Ranching Skill"] = 1;
+
         foreach (var species in new[] { ("ChickenEgg", "Chicken"), ("AsksvinEgg", "Asksvin_hatchling") })
         {
             var shell = new GameObject { name = species.Item1 };

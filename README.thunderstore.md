@@ -6,6 +6,7 @@ Faster-growing chicks and Asksvin hatchlings, powered by your **Ranching** skill
 
 ## Features
 
+- Moose calves show their growth percentage at Ranching 30. Set `Growth Info Level Requirement` under `Moose` to change the threshold or use 0 to hide it. Calves mature at vanilla speed.
 - Skill-scaled maturation for chicks **and Asksvin hatchlings** near the nearest player within 10 metres.
 - Separate growth-speed settings for chickens and Asksvin. Default: 2x at Ranching 100; 1.5x at Ranching 50.
 - Separate skill requirements for growth and egg incubation information on hover. Default: Ranching 30 for both.
@@ -15,7 +16,7 @@ Faster-growing chicks and Asksvin hatchlings, powered by your **Ranching** skill
 
 Original Ranching already applies taming speed/XP, calming, increased tamed-creature slaughter drops/XP, hunger information, breeding information, and offspring level bonuses to Asksvin. This addon uses those existing benefits without multiplying them twice. Configure them in Ranching's own settings.
 
-Egg incubation speed, adult animals, and other species are unaffected. Chicken and Asksvin eggs show incubation percentage and time remaining at the corresponding species' hover level, or a stacked/inactive status. Existing chick settings and saved bonus growth are preserved.
+Egg incubation speed and adult animals are unaffected. Chicken and Asksvin eggs show incubation percentage and time remaining at the corresponding species' hover level, or a stacked/inactive status. Existing chick settings and saved bonus growth are preserved.
 
 ## Requirements and upgrading
 
@@ -33,7 +34,7 @@ The configuration filename stays `BepInEx/config/com.ziluck.valheim.ranchingchic
 
 ## Compatibility and testing
 
-Targets Valheim 1.0, built against 1.0.16. The maintainer has tested the current build and confirmed it works as intended. Automated checks cover growth calculations, simulated hooks, and actual game IL. See the [test checklist](https://github.com/Michael-Ziluck/RanchingAddon/blob/main/docs/testing.md).
+Targets Valheim 1.0, built against 1.0.32. Automated checks cover growth calculations, simulated hooks, and actual game IL. See the [test checklist](https://github.com/Michael-Ziluck/RanchingAddon/blob/main/docs/testing.md).
 
 If you'd like to support ongoing modding work, [Ko-fi](https://ko-fi.com/doczee) is available.
 

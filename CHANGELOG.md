@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.3
+
+- Show growth on moose calves at Ranching 30 by default. The Moose section controls visibility. Calves mature at vanilla speed.
+
 ## 3.0.2 - 2026-10-06
 
 - Separate the ownership clock from growth calculations and name the calculation limits explicitly.

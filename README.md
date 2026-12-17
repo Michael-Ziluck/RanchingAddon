@@ -2,7 +2,7 @@
 
 A companion to [Smoothbrain Ranching](https://thunderstore.io/c/valheim/p/Smoothbrain/Ranching/) for chickens and Asksvin. Adds skill-scaled juvenile growth and growth percentages on hover, while original Ranching supplies taming, drops, XP, and breeding benefits for both species.
 
-Version 3.0.2 targets Valheim 1.0 and replaces RanchingChickAddon. The maintainer has tested the current build and confirmed it works as intended.
+Version 3.0.3 targets Valheim 1.0 and replaces RanchingChickAddon.
 
 ## Installation and upgrading
 
@@ -25,6 +25,7 @@ File: `BepInEx/config/com.ziluck.valheim.ranchingchickaddon.cfg`.
 | Section | Setting | Default | Meaning |
 | --- | --- | --- | --- |
 | General | Lock Configuration | true | Only host/server admins can change synchronized settings. |
+| Moose | Growth Info Level Requirement | 30 | Show calf growth at this Ranching level. Set to 0 to hide it. Moose mature at vanilla speed. |
 | Chicks | Chicken Growth Factor | 2 | Chick maturation speed at Ranching 100, with a player within 10 metres. Range 1-10; 1 disables new bonus age. |
 | Chicks | Growth Info Level Requirement | 30 | Viewer's skill required to see chick growth and chicken egg incubation information. Range 0-100; 0 disables it. |
 | Asksvin | Asksvin Growth Factor | 2 | Hatchling maturation speed at Ranching 100, with a player within 10 metres. Range 1-10; 1 disables new bonus age. |
@@ -32,7 +33,7 @@ File: `BepInEx/config/com.ziluck.valheim.ranchingchickaddon.cfg`.
 
 At Ranching 50 with factor 2, growth speed is 1.5x. The nearest player's synchronized skill is used. Proximity is sampled at the game's growth checks, roughly every 10 seconds. First observation after loading or ownership transfer gives no retroactive bonus; long gaps are capped at one interval. Unloaded time earns no proximity bonus.
 
-Bonus age is persisted in creature network data, separately for each species. Setting a factor to 1 retains earned age; uninstalling stops applying it. Hover text includes earned bonus age and preserves existing text. Egg incubation speed, adult animals, and other juvenile species are unaffected. Chicken and Asksvin eggs now show incubation progress and remaining time at the corresponding species' hover level; stacked and inactive eggs show their status. Vanilla maturation continues to inherit tameness and creature level.
+Bonus age is persisted in creature network data, separately for each species. Setting a factor to 1 retains earned age; uninstalling stops applying it. Hover text includes earned bonus age and preserves existing text. Moose calves show their vanilla growth percentage. Egg incubation speed and adult animals are unaffected. Chicken and Asksvin eggs now show incubation progress and remaining time at the corresponding species' hover level; stacked and inactive eggs show their status. Vanilla maturation continues to inherit tameness and creature level.
 
 ## What original Ranching already does for Asksvin
 
@@ -56,7 +57,7 @@ Upstream does **not** accelerate `Growup` or add juvenile growth hover text. Tho
 ./ci/Build.ps1 -GamePath "E:\Games\SteamLibrary\steamapps\common\Valheim"
 ```
 
-Build compiles Release, runs growth/ownership/species/hover checks, tests the transpiler against actual game IL, verifies game/framework references, and creates `artifacts/RanchingAddon-3.0.2-Thunderstore.zip`. Use `-OutputDirectory` to choose another destination. Scripts never install the mod or edit saves.
+Build compiles Release, runs growth/ownership/species/hover checks, tests the transpiler against actual game IL, verifies game/framework references, and creates `artifacts/RanchingAddon-3.0.3-Thunderstore.zip`. Use `-OutputDirectory` to choose another destination. Scripts never install the mod or edit saves.
 
 The runtime harness also executes the production growth and hover hooks through Harmony against simulated game objects. It checks owner changes, player proximity and skill, persisted bonus age, maturation, and read-only hover behavior. It does not run Unity or ServerSync networking.
 
@@ -66,7 +67,7 @@ Both registry publishing scripts support `-WhatIf`. GitHub Actions builds and Co
 
 ## Testing status
 
-The earlier chick addon was tested in Valheim 1.0 by the maintainer. The new Asksvin behavior is **not yet verified in-game**. Automated checks do not execute Unity or validate multiplayer behavior. Use [the test checklist](docs/testing.md) with a disposable character/world before using this version in your shared save.
+Moose calf hover still needs an in-game check. Automated checks do not execute Unity or validate multiplayer behavior. Use [the test checklist](docs/testing.md) with a disposable character/world before using this version in your shared save.
 
 ## Credits and license
 

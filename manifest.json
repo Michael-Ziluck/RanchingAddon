@@ -1,8 +1,8 @@
 {
   "name": "RanchingAddon",
-  "version_number": "3.0.2",
+  "version_number": "3.0.3",
   "website_url": "https://github.com/Michael-Ziluck/RanchingAddon",
-  "description": "Skill-scaled chick and Asksvin hatchling growth, with level-gated growth information. Uses original Ranching for taming, drops, and breeding; host-synchronized settings.",
+  "description": "See growth on moose calves, chicks and Asksvin hatchlings, plus egg incubation progress. Ranching skill speeds up chick and Asksvin growth. Requires Smoothbrain Ranching 1.1.9 or later.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2350",
     "Smoothbrain-Ranching-1.1.9"
